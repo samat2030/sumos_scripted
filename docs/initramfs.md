@@ -25,7 +25,7 @@ init.bnut
 init.nut
 init.wasm
 init.py
-init.bpy
+init.pyc
 init.lua
 init.luac
 init.js
@@ -38,8 +38,8 @@ Each extension selects its matching runner:
 | `init.bnut` | `sq_runner` (Squirrel bytecode) |
 | `init.nut` | `sq_runner` (Squirrel source) |
 | `init.wasm` | `wasm_runner` |
-| `init.py` | `py_runner` |
-| `init.bpy` | `py_runner` |
+| `init.py` | `py_runner` (Python source) |
+| `init.pyc` | `py_runner` (Python bytecode) |
 | `init.lua` | `lua_runner` (Lua source) |
 | `init.luac` | `lua_runner` (Lua bytecode) |
 | `init.js` | `js_runner` |
