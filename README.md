@@ -8,7 +8,7 @@
 
 - Boot on x86-64 through Legacy BIOS and UEFI.
 - Load the initial system environment from `EFI/BOOT/initramfs.tar.xz`.
-- Start the system through a script entry point selected from the initramfs: `init.bnut`, `init.nut`, `init.wasm`, `init.py`, `init.bpy`, `init.lua`, `init.luac` or `init.js`.
+- Start the system through a script entry point selected from the initramfs: `init.bnut`, `init.nut`, `init.wasm`, `init.py`, `init.pyc`, `init.lua`, `init.luac` or `init.js`.
 - Use a hybrid kernel: a native core with dynamically loadable native extensions.
 - Support native drivers and script-based system components.
 - Use Squirrel as the primary language for script drivers and system extensions.
@@ -46,7 +46,7 @@ The scheduler schedules **kernel tasks**. Coroutines, goroutines, GILs and other
 | Runtime | Entry point | Intended role |
 |---|---|---|
 | `sq_runner` | `init.nut`, `init.bnut` (Squirrel source / bytecode) | Squirrel system startup, extensions and script drivers |
-| `py_runner` | `init.py`, `init.bpy` | Python system startup and general-purpose Python |
+| `py_runner` | `init.py`, `init.pyc` (Python source / bytecode) | Python system startup and general-purpose Python |
 | `lua_runner` | `init.lua`, `init.luac` (Lua source / bytecode) | Lua runtime |
 | `js_runner` | `init.js` | JavaScript runtime with a Node.js-like API |
 | `wasm_runner` | `init.wasm` | WebAssembly startup module |
