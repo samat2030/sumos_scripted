@@ -27,6 +27,7 @@ init.wasm
 init.py
 init.bpy
 init.lua
+init.luac
 init.js
 ```
 
@@ -34,12 +35,13 @@ Each extension selects its matching runner:
 
 | Entry | Runner |
 |---|---|
-| `init.bnut` | `sq_runner` |
-| `init.nut` | `sq_runner` |
+| `init.bnut` | `sq_runner` (Squirrel bytecode) |
+| `init.nut` | `sq_runner` (Squirrel source) |
 | `init.wasm` | `wasm_runner` |
 | `init.py` | `py_runner` |
 | `init.bpy` | `py_runner` |
-| `init.lua` | `lua_runner` |
+| `init.lua` | `lua_runner` (Lua source) |
+| `init.luac` | `lua_runner` (Lua bytecode) |
 | `init.js` | `js_runner` |
 
 The kernel's startup mechanism must be able to start the selected runner before the rest of the user-space system exists. This creates an early-boot dependency: the required runner executable, its essential runtime dependencies and the init script must all be available from the initramfs or from kernel-provided facilities.
