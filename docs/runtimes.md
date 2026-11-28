@@ -9,12 +9,12 @@ Planned runtime components:
 | Runner | Language | Init entry point |
 |---|---|---|
 | `sq_runner` | Squirrel | `init.bnut`, `init.nut` |
-| `py_runner` | Python | `init.py`, `init.bpy` |
+| `py_runner` | Python | `init.py`, `init.pyc` (source / bytecode) |
 | `lua_runner` | Lua | `init.lua`, `init.luac` |
 | `js_runner` | JavaScript | `init.js` |
 | `wasm_runner` | WebAssembly | `init.wasm` |
 
-These names are provisional executable/component names. `.nut` and `.lua` are source files; `.bnut` is Squirrel bytecode and `.luac` is Lua bytecode. The meaning of `.bpy` remains undecided.
+These names are provisional executable/component names. `.nut` and `.lua` are source files; `.bnut` is Squirrel bytecode and `.luac` is Lua bytecode. `.pyc` is Python bytecode; its version and cache compatibility rules remain to be specified.
 
 ## Init entry point
 
@@ -25,7 +25,7 @@ The accepted extension set is:
 - `init.nut`;
 - `init.wasm`;
 - `init.py`;
-- `init.bpy`;
+- `init.pyc`;
 - `init.lua`;
 - `init.js`.
 
