@@ -10,11 +10,11 @@ Planned runtime components:
 |---|---|---|
 | `sq_runner` | Squirrel | `init.bnut`, `init.nut` |
 | `py_runner` | Python | `init.py`, `init.bpy` |
-| `lua_runner` | Lua | `init.lua` |
+| `lua_runner` | Lua | `init.lua`, `init.luac` |
 | `js_runner` | JavaScript | `init.js` |
 | `wasm_runner` | WebAssembly | `init.wasm` |
 
-These names are provisional executable/component names. The exact distinction between source and compiled/binary extensions remains to be specified.
+These names are provisional executable/component names. `.nut` and `.lua` are source files; `.bnut` is Squirrel bytecode and `.luac` is Lua bytecode. The meaning of `.bpy` remains undecided.
 
 ## Init entry point
 
