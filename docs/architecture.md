@@ -32,6 +32,9 @@ The system combines a native kernel with a dynamic extension model. Kernel mecha
 
 - Target architecture: x86-64.
 - Firmware boot modes: Legacy BIOS and UEFI.
+- Initial system archive: `EFI/BOOT/initramfs.tar.xz`.
+- Startup entry point: a script named `init` with a supported runtime extension, selected from the initramfs.
+- Supported entry extensions: `.bnut`, `.nut`, `.wasm`, `.py`, `.bpy`, `.lua` and `.js`.
 - Kernel style: hybrid, consisting of a native core and dynamically loadable native extensions.
 - Driver deployment: both isolated driver processes and multiple cooperating drivers hosted in one process must be possible.
 - Scheduler contract: the kernel scheduler schedules tasks. Coroutines, goroutines, GILs and similar abstractions are implemented above that layer by runtimes or libraries.
@@ -46,6 +49,10 @@ The system combines a native kernel with a dynamic extension model. Kernel mecha
 ### Kernel
 
 Owns privileged mechanisms: task scheduling, address spaces, interrupt handling, memory management, IPC primitives, VFS core, network stack, security enforcement, syscall dispatch and hardware-resource mediation.
+
+### Initial system process
+
+The kernel loads the initramfs and starts the matching runtime for its `init.*` entry point. The init script is responsible for orchestrating the rest of system startup. A separate mandatory native init program is not part of the current design.
 
 ### Runners
 

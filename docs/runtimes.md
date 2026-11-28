@@ -1,20 +1,35 @@
 # Language runtimes and system scripting
 
-**Status:** selected runtimes and privilege separation accepted; detailed runner ABI proposed.
+**Status:** selected runtimes, init entry extensions and privilege separation accepted; detailed runner ABI proposed.
 
 ## Runners
 
 Planned runtime components:
 
-| Runner | Language | Role |
+| Runner | Language | Init entry point |
 |---|---|---|
-| `sq_runner` | Squirrel | Primary system-extension and script-driver runtime |
-| `py_runner` | Python | General-purpose Python runtime |
-| `lua_runner` | Lua | Lua runtime |
-| `js_runner` | JavaScript | Node.js-like runtime environment |
-| `wasm_runner` | WebAssembly | WASM interpreter and/or AOT execution |
+| `sq_runner` | Squirrel | `init.bnut`, `init.nut` |
+| `py_runner` | Python | `init.py`, `init.bpy` |
+| `lua_runner` | Lua | `init.lua` |
+| `js_runner` | JavaScript | `init.js` |
+| `wasm_runner` | WebAssembly | `init.wasm` |
 
-These names are provisional executable/component names.
+These names are provisional executable/component names. The exact distinction between source and compiled/binary extensions remains to be specified.
+
+## Init entry point
+
+The initial system script is stored in the initramfs archive. The kernel or an early startup component identifies the supported `init.*` entry point and starts the corresponding runner. The selected init script then orchestrates system startup.
+
+The accepted extension set is:
+- `init.bnut`;
+- `init.nut`;
+- `init.wasm`;
+- `init.py`;
+- `init.bpy`;
+- `init.lua`;
+- `init.js`.
+
+The archive should contain one unambiguous active init entry point. Behavior when multiple candidates exist, when none exists, or when the selected runner is unavailable must be specified.
 
 ## Standard APIs versus SUMOS API
 

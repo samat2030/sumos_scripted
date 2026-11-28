@@ -13,10 +13,11 @@ This directory contains the evolving architecture and subsystem specification.
 7. [Network stack](network.md)
 8. [Runtimes and language integration](runtimes.md)
 9. [Boot process and platform support](boot.md)
-10. [Security model](security.md)
-11. [POSIX compatibility](posix.md)
-12. [Linux Translator (LXT)](lxt.md)
-13. [Open design questions](open-questions.md)
+10. [Initramfs and system entry point](initramfs.md)
+11. [Security model](security.md)
+12. [POSIX compatibility](posix.md)
+13. [Linux Translator (LXT)](lxt.md)
+14. [Open design questions](open-questions.md)
 
 ## Status labels
 

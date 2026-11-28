@@ -7,6 +7,8 @@
 ## Goals
 
 - Boot on x86-64 through Legacy BIOS and UEFI.
+- Load the initial system environment from `EFI/BOOT/initramfs.tar.xz`.
+- Start the system through a script entry point selected from the initramfs: `init.bnut`, `init.nut`, `init.wasm`, `init.py`, `init.bpy`, `init.lua` or `init.js`.
 - Use a hybrid kernel: a native core with dynamically loadable native extensions.
 - Support native drivers and script-based system components.
 - Use Squirrel as the primary language for script drivers and system extensions.
@@ -19,36 +21,35 @@
 ## High-level architecture
 
 ```text
-Applications and system scripts
+Firmware bootloader
         |
-Language runners: Squirrel / Python / Lua / JavaScript / WASM
+        v
+EFI/BOOT/initramfs.tar.xz
         |
-Native SUMOS ABI + POSIX compatibility layer
+        v
+Kernel: initialize hardware, memory, VFS and task system
         |
-Kernel
-  |-- Task scheduler
-  |-- Memory, process and thread management
-  |-- IPC and synchronization primitives
-  |-- VFS
-  |-- Network stack
-  |-- Security and capabilities
-  |-- Machine Manager
-  |-- Native driver framework
+        v
+Discover init.* entry point in initramfs
         |
-x86-64 hardware
+        v
+Start matching runner
+        |
+        v
+init script controls system startup
 ```
 
-The kernel scheduler schedules **tasks**. Coroutines, goroutines, GILs and other language-level execution models belong to runtimes and libraries unless a runtime deliberately maps them to separate kernel tasks.
+The scheduler schedules **kernel tasks**. Coroutines, goroutines, GILs and other language-level execution models belong to runtimes and libraries unless a runtime deliberately maps them to separate kernel tasks.
 
 ## Runtimes
 
-| Runtime | Intended role |
-|---|---|
-| `sq_runner` | Primary environment for system extensions and script drivers |
-| `py_runner` | Python runtime with normal Python standard-library behavior |
-| `lua_runner` | Lua runtime |
-| `js_runner` | JavaScript runtime with a Node.js-like API |
-| `wasm_runner` | WebAssembly interpreter and/or AOT execution |
+| Runtime | Entry point | Intended role |
+|---|---|---|
+| `sq_runner` | `init.nut`, `init.bnut` | Squirrel system startup, extensions and script drivers |
+| `py_runner` | `init.py`, `init.bpy` | Python system startup and general-purpose Python |
+| `lua_runner` | `init.lua` | Lua runtime |
+| `js_runner` | `init.js` | JavaScript runtime with a Node.js-like API |
+| `wasm_runner` | `init.wasm` | WebAssembly startup module |
 
 The privileged `sumos` module is a separate, permission-controlled interface intended for SUMOS drivers and internal system components. It is not a replacement for standard language modules.
 

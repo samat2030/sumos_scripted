@@ -56,6 +56,16 @@ This document tracks decisions that are still required. Accepted decisions are r
 - [ ] Define module/package search paths and package format.
 - [ ] Define runtime resource limits and sandbox profiles.
 - [ ] Decide whether WASM AOT artifacts use a custom format or a standard toolchain output.
+- [ ] Define the exact meaning and binary formats of `.bnut` and `.bpy`.
+
+## Initramfs and startup
+
+- [ ] Define exact archive root layout and path rules.
+- [ ] Define how BIOS and UEFI boot paths locate and pass the same initramfs.
+- [ ] Define init candidate selection and multiple-candidate behavior.
+- [ ] Define runner bootstrap and how the kernel starts the matching runner.
+- [ ] Define missing-init, missing-runner and init-crash recovery behavior.
+- [ ] Define initramfs integrity verification and trust policy.
 
 ## Boot and platform
 
