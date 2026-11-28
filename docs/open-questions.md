@@ -56,7 +56,7 @@ This document tracks decisions that are still required. Accepted decisions are r
 - [ ] Define module/package search paths and package format.
 - [ ] Define runtime resource limits and sandbox profiles.
 - [ ] Decide whether WASM AOT artifacts use a custom format or a standard toolchain output.
-- [ ] Define the exact meaning and binary formats of `.bnut` and `.bpy`.
+- [ ] Define the exact meaning and binary format of `.bpy`.
 
 ## Initramfs and startup
 
