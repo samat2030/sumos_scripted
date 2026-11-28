@@ -52,7 +52,7 @@ The exact binary layout, versioning and pointer validity rules are open.
 
 The kernel should validate BootInfo before using it, initialize early serial/logging output, establish page tables and CPU state, initialize interrupt handling, discover CPUs and platform devices, initialize the VFS/initramfs view and start the first runtime task.
 
-The supported init entries include source and compiled forms: `.nut`/`.bnut` for Squirrel and `.lua`/`.luac` for Lua. `.bnut` and `.luac` are bytecode formats. The meaning of `.bpy` remains undecided.
+The supported init entries include source and compiled forms: `.nut`/`.bnut` for Squirrel and `.lua`/`.luac` for Lua. `.bnut` and `.luac` are bytecode formats. `.pyc` is Python bytecode; its version and cache compatibility rules remain to be specified.
 
 The kernel does not need to hard-code one language runtime as the system init. It identifies the selected `init.*` entry point and starts its matching runner.
 
